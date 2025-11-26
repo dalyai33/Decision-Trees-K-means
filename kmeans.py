@@ -16,7 +16,7 @@ def toyProblem():
   # Apply kMeans with visualization on
   k = 3
   max_iters=20
-  centroids, assignments, SSE = kMeansClustering(X, k=k, max_iters=max_iters, visualize=True)
+  centroids, assignments, SSE = kMeansClustering(X, k=k, max_iters=max_iters, visualize=False)
   plotClustering(centroids, assignments, X, title="Final Clustering")
   
   # Print a plot of the SSE over training
@@ -36,8 +36,11 @@ def toyProblem():
 
   SSE_rand = []
   # Run the clustering with k=5 and max_iters=20 fifty times and 
-  # store the final sum-of-squared-error for each run in the list SSE_rand.
-  raise Exception('Student error: You haven\'t implemented the randomness experiment for Q5.')
+  for _ in range(50):
+    _, _, SSE = kMeansClustering(X, k=k, max_iters=max_iters, visualize=False)
+    # store the final sum-of-squared-error for each run in the list SSE_rand.
+    SSE_rand.append(SSE[-1])
+  # raise Exception('Student error: You haven\'t implemented the randomness experiment for Q5.')
   
 
   # Plot error distribution
@@ -53,8 +56,13 @@ def toyProblem():
 
   SSE_vs_k = []
   # Run the clustering max_iters=20 for k in the range 1 to 150 and 
+  for i in range(1,151):
+    _, _, SSE = kMeansClustering(X, k=i, max_iters=max_iters, visualize=False)
+
   # store the final sum-of-squared-error for each run in the list SSE_vs_k.
-  raise Exception('Student error: You haven\'t implemented the randomness experiment for Q5.')
+    SSE_vs_k.append(SSE[-1])
+
+  # raise Exception('Student error: You haven\'t implemented the randomness experiment for Q5.')
 
   # Plot how SSE changes as k increases
   plt.figure(figsize=(16,8))
@@ -72,13 +80,13 @@ def imageProblem():
 
 
   # Perform k-means clustering
-  k=10
+  k=3
   centroids, assignments, SSE = kMeansClustering(img_feats, k, 30, min_size=0)
 
   # Visualize Clusters
   for c in range(len(centroids)):
     # Get images in this cluster
-    members = np.where(assignments==c)[0].astype(np.int)
+    members = np.where(assignments==c)[0].astype(int)
     imgs = data[np.random.choice(members,min(50, len(members)), replace=False),:,:]
     
     # Build plot with 50 samples
@@ -96,6 +104,7 @@ def imageProblem():
       axs[i].axes.yaxis.set_visible(False)
     plt.show()
 
+  print(SSE[-1])
 
 
 ##########################################################
